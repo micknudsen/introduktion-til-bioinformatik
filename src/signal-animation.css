@@ -1,0 +1,46 @@
+@media (prefers-reduced-motion: no-preference) {
+    .bento-present-overlay section.present [data-slide-id="s12-cn-vaf-check"]
+    [data-el-id="vaf-segment-chr16"] {
+        transition: translate 320ms ease;
+    }
+
+    .bento-present-overlay section.present [data-slide-id="s12-cn-vaf-check"]
+    :is([data-el-id^="vaf-review-tumor-2-copy-"], [data-el-id^="vaf-review-tumor-3-copy-"]) {
+        transition: translate 220ms ease;
+    }
+
+    .bento-present-overlay section.present [data-slide-id="s12-cn-vaf-check"] [data-el-id^="vaf-review-added-copy-"] {
+        scale: 0 1;
+    }
+
+    .bento-present-overlay section.present [data-slide-id="s12-cn-vaf-check"].bento-vaf-adjusted
+    [data-el-id^="vaf-review-added-copy-"] {
+        scale: 1;
+        transition: scale 140ms ease 220ms;
+    }
+
+    .bento-present-overlay section.present [data-slide-id="s05"]
+    :is([data-el-id^="early-light-path-"], [data-el-id^="late-light-path-"]):not(.bento-step-hidden),
+    .bento-present-overlay section.present [data-slide-id="s06-paired-end"]
+    :is([data-el-id="r1-direction"], [data-el-id="r2-direction"]):not(.bento-step-hidden) {
+        animation: draw-signal-arrow 320ms linear both;
+    }
+
+    @keyframes draw-signal-arrow {
+        from { clip-path: inset(-4px 100% -4px -4px); }
+        to { clip-path: inset(-4px -4px -4px -4px); }
+    }
+}
+.bento-present-overlay section.present [data-slide-id="s12-cn-vaf-check"].bento-vaf-adjusted
+[data-el-id="vaf-segment-chr16"] {
+    translate: 0 -100%;
+}
+.bento-present-overlay section.present [data-slide-id="s12-cn-vaf-check"].bento-vaf-adjusted
+:is([data-el-id^="vaf-review-tumor-2-copy-"], [data-el-id^="vaf-review-tumor-3-copy-"])[data-el-id$="-copy-0"] {
+    translate: -4px 0;
+}
+
+.bento-present-overlay section.present [data-slide-id="s12-cn-vaf-check"].bento-vaf-adjusted
+:is([data-el-id^="vaf-review-tumor-2-copy-"], [data-el-id^="vaf-review-tumor-3-copy-"])[data-el-id$="-copy-1"] {
+    translate: 4px 0;
+}

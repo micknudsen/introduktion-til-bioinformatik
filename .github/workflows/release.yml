@@ -1,0 +1,42 @@
+name: Bento release
+
+on:
+  push:
+    tags: ["oplaeg-*"]
+
+permissions:
+  contents: read
+
+jobs:
+  draft:
+    name: Build and attach the slides
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Verify the tag points to master history
+        run: git merge-base --is-ancestor HEAD origin/master
+      - name: Test and build the presentation
+        run: |
+          python -m unittest discover -s tests -v
+          python src/build_deck.py
+      - name: Attach the slides to a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          asset="output/Introduktion-til-klinisk-bioinformatik.bento.html"
+          if ! draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq '.isDraft'); then
+            gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "$GITHUB_REF_NAME" \
+              "${asset}#Bento-præsentation"
+          elif [[ "$draft" == true ]]; then
+            gh release upload "$GITHUB_REF_NAME" --clobber "${asset}#Bento-præsentation"
+          else
+            echo "Release $GITHUB_REF_NAME is already published."
+          fi
