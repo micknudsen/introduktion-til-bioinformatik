@@ -31,7 +31,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          asset="output/Introduktion-til-klinisk-bioinformatik.bento.html"
+          asset="output/introduktion-til-bioinformatik.bento.html"
+          mv "output/Introduktion-til-klinisk-bioinformatik.bento.html" "$asset"
           attachment="${asset}#Præsentation"
           if ! draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq '.isDraft'); then
             gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "$GITHUB_REF_NAME" \
