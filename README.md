@@ -1,4 +1,4 @@
-# Fra DNA-prøve til klinisk svar
+# Introduktion til Bioinformatik
 
 En dansk introduktion til klinisk bioinformatik. Åbn Bento-filen i en browser for at vise eller redigere præsentationen.
 
