@@ -31,12 +31,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          asset="output/Introduktion-til-klinisk-bioinformatik.bento.html"
+          asset="output/introduktion-til-bioinformatik.bento.html"
+          mv "output/Introduktion-til-klinisk-bioinformatik.bento.html" "$asset"
+          attachment="${asset}#Præsentation"
           if ! draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq '.isDraft'); then
             gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "$GITHUB_REF_NAME" \
-              "${asset}#Bento-præsentation"
+              "$attachment"
           elif [[ "$draft" == true ]]; then
-            gh release upload "$GITHUB_REF_NAME" --clobber "${asset}#Bento-præsentation"
+            gh release upload "$GITHUB_REF_NAME" --clobber "$attachment"
           else
             echo "Release $GITHUB_REF_NAME is already published."
           fi
