@@ -29,4 +29,6 @@ Importen opdaterer `src/deck.json`. Commit den fil sammen med eventuelle ændrin
 
 Opret en arbejdsbranch fra `master`, og åbn en pull request mod `master`. GitHub Actions bygger og tester præsentationen i jobbet `bento-ci`. Når kontrollen er grøn, kan pull requesten squash-merges. Repoets regler ligger i `.github/master-ruleset.json`.
 
-Opret et tag med formatet `oplaeg-ÅÅÅÅ-MM-DD` på det commit i `master`, der svarer til det afholdte oplæg. Push tagget for at oprette et kladde-release med Bento-filen vedhæftet. Udfyld titel og arrangement, og publicér kladden på GitHub.
+Opret et tag med formatet `YYYY-MM-DD`, fx `2026-12-07`, på det commit i `master`, der svarer til det afholdte oplæg. Push tagget for at oprette et kladde-release med Bento-filen vedhæftet.
+
+Åbn kladden under **Releases** på GitHub. Tilføj fx arrangement og sted i release notes, og vælg **Publish release**, når kladden er klar.

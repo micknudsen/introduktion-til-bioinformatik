@@ -2,7 +2,7 @@ name: Bento release
 
 on:
   push:
-    tags: ["oplaeg-*"]
+    tags: ["[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]"]
 
 permissions:
   contents: read
